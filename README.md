@@ -22,6 +22,14 @@ Windows 可以双击 start_server.bat。项目不需要安装前端依赖。网�
 - blender/build_exuvia_bust.py 是基础模型的 Blender 生成脚本，仅供建模参考。网页直接使用已打包的模型，后续细节由网页代码完成。运行脚本会重建场景并覆盖模型输出，请在单独的项目副本中操作。
 - 运行包使用本地字体和贴图。Three.js r172 的许可见 [MIT](vendor/three/LICENSE.txt)，Geist 的许可见 [OFL](assets/fonts/geist-LICENSE.txt)。
 
+## 更新图册
+
+在项目根目录安装 Playwright 并确保本机有 Chrome 后，运行以下命令。脚本会启动临时页面，使用网页里的模型、相机和着色器重新渲染五张 WebP 图，写入 renders 目录。
+
+    node scripts/render-plates.cjs . renders
+
+核对后用这五张图更新 assets/plates。argent-study.webp 用于横向缩略图，argent-moult.webp 用于完整立像。拆解章节的静态图 shell-fitted.png 单独保存，交互拆解直接复用首页装配好的头盔。Blender 基础脚本产生的早期 PNG 不会覆盖网页图册。
+
 ## Credits
 
 An independent WebGL study of [Exuvia by Meng To](https://threeui.com/exuvia). The original art direction and text belong to their creators. This repository contains the web implementation and the base modelling script. It does not include the editable Blender scenes.

@@ -733,9 +733,9 @@
       color: var(--ink); background: #171215;
     }
     dialog::backdrop { background: #0c050be0; backdrop-filter: blur(6px); }
-    .viewer-layout { display: grid; grid-template-columns: 1.62fr 1fr; position: relative; }
-    .viewer-media { display: grid; place-items: center; min-height: 460px; background: #090808; }
-    .viewer-media img { width: 100%; height: min(68svh, 690px); object-fit: contain; }
+    .viewer-layout { display: grid; grid-template-columns: minmax(0,1.62fr) minmax(0,1fr); position: relative; }
+    .viewer-media { display: grid; min-width: 0; overflow: hidden; touch-action: pan-y pinch-zoom; place-items: center; position: relative; min-height: clamp(460px, 68svh, 690px); background: #090808; }
+    .viewer-media img { display: block; min-width: 0; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .viewer-copy { display: flex; flex-flow: column; justify-content: space-between; gap: 24px; padding: 64px 34px 30px; }
     .viewer-copy .label { color: #e1b3aa; }
     .viewer-copy h2 { font-size: min(3.6vw, 46px); margin: 22px 0; }
@@ -772,8 +772,12 @@
       .feature { width: 100%; }
       .archive-head p { max-width: 19ch; }
       .viewer-layout { grid-template-columns: minmax(0, 1fr); }
-      .viewer-media { min-height: 0; }
-      .viewer-media img { height: 42svh; }
+      .viewer-media { min-height: 0; width: 100%; aspect-ratio: 1.22; }
+      #viewer[data-plate-id="64"] .viewer-media { aspect-ratio: 1.02; }
+      @media (orientation: landscape) {
+        .viewer-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        #viewer .viewer-media { aspect-ratio: auto; min-height: 66svh; }
+      }
       .viewer-copy { padding: 22px; gap: 15px; }
       .viewer-copy h2 { margin: 10px 0; font-size: 35px; }
     }
@@ -847,7 +851,7 @@
       .feature { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .feature-copy { padding: 24px; gap: 24px; }
       .feature-copy h3 { font-size: 11.8vw; margin-bottom: 14px; }
-      .feature-image { aspect-ratio: 1 / 1.12; }
+      .feature-image { aspect-ratio: .84; }
       .archive-head p { margin-top: 15px; max-width: 100%; }
       .plates { grid-template-columns: minmax(0, 1fr); gap: 27px; }
       .plate-img { aspect-ratio: 1.35; }
@@ -897,11 +901,12 @@
     #scan-orbit:active { cursor:grabbing; }
     #scan-orbit:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
     .cover.scene-failed #viewport-wrap {
-      background: center 30% / cover no-repeat url(./assets/plates/plate_057_ash_veil.png);
+      background: center 30% / cover no-repeat url(./assets/plates/ash-veil.webp);
     }
     .cover.scene-failed #gl-canvas { visibility:hidden; }
     .cover.scene-failed.full-figure #viewport-wrap {
-      background-image:url(./assets/plates/plate_064_argent_moult.png); background-size:contain;
+      background-color: #c4c7ca; background-position:center;
+      background-image:url(./assets/plates/argent-moult.webp); background-size:auto 94%;
     }
     .cover.scene-failed .marginal { color:white; mix-blend-mode:difference; }
     .cover:not(.scene-ready,.scene-failed) :is(.hero-title path,.guides *) { animation-play-state:paused; }
@@ -928,16 +933,16 @@
     .practice h2, .archive h2, .feature-copy h3, .material-notes h2 { letter-spacing: -.055em; font-weight: 375; }
     .practice-text p, .archive-head p, .material-notes dd, .feature-copy p { text-wrap: pretty; }
     .feature-image { min-width: 0; width: 100%; }
-    .feature-image img { object-position: 50% 13%; }
-    .plate[data-plate="64"] .plate-img img { object-position: 50% 7%; }
+    .feature-image img { object-position: center; }
+    .plate[data-plate="64"] .plate-img img { object-position: 50% 12%; }
     .plate-title strong { letter-spacing: -.025em; }
     .art-chapter { height: 100svh; }
     .shell-chapter { container-type: size; }
     .shell-chapter h2 { top: 10%; left: 4%; font-size: min(10.75cqw, 19.5cqh); line-height: 1; }
     .shell-chapter h2 span:nth-child(2) { margin-left: 11.8vw; }
-    .shell-stage { display: flex; justify-content: center; align-items: flex-end; left: 26.5%; bottom: -6%; }
+    .shell-stage { display: flex; justify-content: center; align-items: center; left: 37%; top: 5%; bottom: 14%; }
     .shell-stage img {
-      flex: none; width: min(77cqw, 135cqh); max-width: none; transform: none;
+      flex: none; width: min(74cqw, 129cqh); max-width: none; transform: none;
       filter: drop-shadow(12px 26px 20px #15182232);
     }
     .shell-chapter:hover .shell-stage img { transform: scale(1.01); }
@@ -966,7 +971,7 @@
       .shell-chapter h2 { top: 8%; left: 6%; font-size: min(20cqw, 8.85cqh); }
       .shell-chapter h2 span:nth-child(2) { margin-left: 6vw; }
       .shell-stage { left: 0; top: 20%; bottom: 0; align-items: center; }
-      .shell-stage img, .shell-chapter:hover .shell-stage img { width: min(106cqw, 59cqh); transform: none; }
+      .shell-stage img, .shell-chapter:hover .shell-stage img { width: min(139cqw, 68cqh); transform: none; }
       .shell-caption { left: 6%; right: auto; bottom: 5.5%; }
       .voice-one { top: 5%; }
       .voice-two { bottom: 10%; left: auto; right: 6%; text-align: right; }
@@ -1090,7 +1095,7 @@
     }
     .inspecting .shell-layers { opacity: 1; pointer-events: auto; }
     .inspecting .shell-stage img { opacity: 0; pointer-events: none; }
-    .inspecting.poster-only .shell-stage img { opacity: 1; transform: translate(-1%, 9%) scale(1.25); }
+    .inspecting.poster-only .shell-stage img { opacity: 1; transform: scale(1.10); }
     #brief-dialog :is(input,textarea):focus-visible { outline: 2px solid #72221c; outline-offset: 1px; }
     .open-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     @media (max-width: 720px), (max-aspect-ratio: 94/100) {
@@ -1272,12 +1277,12 @@
           <p class="label"><span class="dash"></span> Featured study <span class="solidus">/</span> 064</p>
           <div>
             <h3>Argent <em>Moult.</em></h3>
-            <p>A cast-off shell takes a second walk. Silver ribs peel away from the spine, holding the shape of a body mid-stride.</p>
+            <p>A pleated mantle parts at the elbows. Beneath it, a second layer falls almost to the heels.</p>
           </div>
           <button type="button" class="under-button" data-plate="64">Open study <span class="plus" aria-hidden="true"></span></button>
         </div>
         <figure class="feature-image">
-          <img src="./assets/plates/plate_064_argent_moult.png" loading="lazy" alt="Argent Moult, a sculptural studio study in full profile" />
+          <img src="./assets/plates/argent-moult.webp" loading="lazy" alt="Argent Moult, a full-length figure in a ribbed mantle over black armour" />
         </figure>
       </article>
     </section>
@@ -1293,7 +1298,7 @@
       </h2>
       <p class="chapter-folio">Exuvia / Story</p>
       <div class="shell-stage" aria-hidden="true">
-        <img src="./assets/plates/shell_exploded.png" loading="lazy" alt="" />
+        <img src="./assets/plates/shell-fitted.png" loading="lazy" alt="" />
       </div>
       <div class="shell-caption">
         <span>We built the face from the inside out.</span>
@@ -1320,7 +1325,7 @@
       <div class="plates">
         <button type="button" class="plate reveal-block" data-plate="57">
           <span class="plate-img">
-            <img src="./assets/plates/plate_057_ash_veil.png" loading="lazy" alt="Ash Veil — Plate 057" />
+            <img src="./assets/plates/ash-veil.webp" loading="lazy" alt="Ash Veil — Plate 057" />
             <span class="expand"><span class="plus" aria-hidden="true"></span></span>
           </span>
           <span class="plate-title"><span class="label">057</span><strong>Ash Veil</strong></span>
@@ -1328,7 +1333,7 @@
 
         <button type="button" class="plate reveal-block" data-plate="64">
           <span class="plate-img">
-            <img src="./assets/plates/plate_064_argent_moult.png" loading="lazy" alt="Argent Moult — Plate 064" />
+            <img src="./assets/plates/argent-study.webp" loading="lazy" alt="Argent Moult — Plate 064" />
             <span class="expand"><span class="plus" aria-hidden="true"></span></span>
           </span>
           <span class="plate-title"><span class="label">064</span><strong>Argent Moult</strong></span>
@@ -1336,7 +1341,7 @@
 
         <button type="button" class="plate reveal-block" data-plate="78">
           <span class="plate-img">
-            <img src="./assets/plates/plate_078_cinder_bloom.png" loading="lazy" alt="Cinder Bloom — Plate 078" />
+            <img src="./assets/plates/cinder-bloom.webp" loading="lazy" alt="Cinder Bloom — Plate 078" />
             <span class="expand"><span class="plus" aria-hidden="true"></span></span>
           </span>
           <span class="plate-title"><span class="label">078</span><strong>Cinder Bloom</strong></span>
@@ -1358,9 +1363,9 @@
       </button>
       <div class="prism-stage" aria-hidden="true">
         <div class="prism-frame">
-          <span class="prism-plate prism-cyan"><img src="./assets/plates/witness_optic.png" loading="lazy" alt="" /></span>
-          <span class="prism-plate prism-red"><img src="./assets/plates/witness_optic.png" loading="lazy" alt="" /></span>
-          <span class="prism-plate prism-core"><img src="./assets/plates/witness_optic.png" loading="lazy" alt="" /></span>
+          <span class="prism-plate prism-cyan"><img src="./assets/plates/witness-optic.webp" loading="lazy" alt="" /></span>
+          <span class="prism-plate prism-red"><img src="./assets/plates/witness-optic.webp" loading="lazy" alt="" /></span>
+          <span class="prism-plate prism-core"><img src="./assets/plates/witness-optic.webp" loading="lazy" alt="" /></span>
         </div>
       </div>
       <figure class="voice-two">
@@ -1499,7 +1504,7 @@
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-layout">
       <div class="viewer-media">
-        <img id="viewer-image" src="./assets/plates/plate_057_ash_veil.png" alt="" />
+        <img id="viewer-image" src="./assets/plates/ash-veil.webp" alt="" />
       </div>
       <div class="viewer-copy">
         <div>
@@ -1654,28 +1659,28 @@
       const inspect = story.querySelector('.shell-inspect');
       const layers = story.querySelector('.shell-layers');
       const still = story.querySelector('.shell-stage img');
-      let layerLoad, layerView, sourceHead, inspecting = false;
-      story.addEventListener('exuvia:head', event => { sourceHead=event.detail; }, {once:true});
+      let layerLoad, layerView, inspecting = false;
+      // Only inspect the finished cover rig. Even a deep link or a click during
+      // streaming must never fall through to the pre-fitting GLB geometry.
+      const fittedHead = new Promise(resolve => {
+        const failed = new MutationObserver(() => {
+          if (cover.classList.contains('scene-failed')) {
+            failed.disconnect();
+            resolve(null);
+          }
+        });
+        failed.observe(cover, {attributes:true,attributeFilter:['class']});
+        story.addEventListener('exuvia:head', event => {
+          failed.disconnect();
+          resolve(event.detail);
+        }, {once:true});
+      });
       async function buildLayers() {
-        const {THREE:T, GLTFLoader} = window.EXUVIA_THREE;
+        const head = await fittedHead;
+        if (!head) return null;
+        const {THREE:T} = window.EXUVIA_THREE;
         const gl = layers.getContext('webgl2', {alpha:true,antialias:true});
         if (!gl) return null;
-        let head=sourceHead;
-        // The chapter can also be opened before the cover is ready.
-        if (!head) {
-          const loader = new GLTFLoader();
-          let model;
-          if (location.protocol === 'file:' || window.__EXUVIA_GLB_B64__) {
-            loader.register(parser => {
-              parser.textureLoader = new T.TextureLoader(parser.options.manager);
-              return {name:'INSPECTION_TEXTURES'};
-            });
-            const payload = Uint8Array.from(atob(window.__EXUVIA_GLB_B64__), c => c.charCodeAt(0));
-            model = await loader.parseAsync(payload.buffer, '');
-          } else model = await loader.loadAsync('./assets/exuvia_bust.glb');
-          head = model.scene.getObjectByName('HeadRig');
-        }
-        if (!head) return null;
         const renderer = new T.WebGLRenderer({canvas:layers,context:gl,alpha:true,antialias:true});
         renderer.setPixelRatio(Math.min(2, devicePixelRatio));
         const scene = new T.Scene(), camera = new T.OrthographicCamera(-.32,.32,.32,-.32,.1,12);
@@ -1683,45 +1688,75 @@
         const rig = new T.Group();
         scene.add(rig);
         const mounts = [];
-        // Keep the cover's transforms and material uniforms independent.
-        // Geometry and maps are immutable here, so they can be reused.
+        // Keep the cover's fitted bevels, vertex colours and brushed-metal
+        // shaders. Give the inspection scene its own dry studio lighting.
+        const finishes=new Map();
+        function finish(original) {
+          if (finishes.has(original)) return finishes.get(original);
+          const copy=original.clone();
+          copy.customProgramCacheKey=()=>'section-'+original.customProgramCacheKey();
+          copy.onBeforeCompile=(shader,renderer)=>{
+            original.onBeforeCompile(shader,renderer);
+            const u=shader.uniforms;
+            for (const k of ['wetSeason','weatherFilm']) {
+              if (u[k]) u[k]={value:new T.Vector4(0,0,0,1)};
+            }
+            if (u.coolLight) u.coolLight={value:0};
+            if (u.dayLight) u.dayLight={value:1};
+          };
+          if (copy.name==='Mat_Visor_Glow') copy.emissiveIntensity=2.8;
+          finishes.set(original,copy);
+          return copy;
+        }
         for (const original of head.children) {
-          const name = original.name;
+          const name=original.name;
           if (!name.startsWith('Helmet_')) continue;
-          const part = original.clone();
-          part.traverse(node => {
-            if (!node.isMesh) return;
-            node.material=Array.isArray(node.material) ? node.material.map(m=>m.clone()) : node.material.clone();
+          const part=original.clone();
+          part.traverse(node=>{
+            if (node.isMesh) node.material=Array.isArray(node.material)?node.material.map(finish):finish(node.material);
           });
           rig.add(part);
-          const delta = new T.Vector3();
-          const onLeft=/_L\d?$|L(Collar|Socket)$/.test(name);
-          if (/EarHub/.test(name)) delta.set(name.endsWith('_L') ? -.112 : .112,.022,0);
-          else if (/BrowSockets|BrowPin/.test(name)) delta.set(0,.087,-.02);
-          else if (/Visor|Brow/.test(name)) delta.set(0,.066,.135);
-          else if (/Mask|Chin/.test(name)) delta.set(0,-.04,.105);
-          else if (/Rear|Occipital/.test(name)) delta.set(0,.036,-.108);
-          else if (/Jaw|Temple/.test(name)) delta.set(onLeft ? -.05 : .05,-.042,.028);
-          else if (/Cranium/.test(name)) delta.set(0,.087,-.02);
-          mounts.push({part, base:part.position.clone(), delta});
+          // Each screw stays on the plate that carries it.
+          const side=/_L\d?$|L(Collar|Socket)$/.test(name)?-1:1;
+          const delta=new T.Vector3();
+          let phase=0;
+          if (/EarHub/.test(name)) delta.set(side*.104,.017,0);
+          else if (/BrowSockets|BrowPin|Cranium/.test(name)) delta.set(0,.061,-.025);
+          else if (/BrowOverhang/.test(name)) delta.set(side*.031,.061,.050);
+          else if (/Visor/.test(name)) delta.set(0,.015,.093);
+          else if (/MaskWing/.test(name)) delta.set(side*.057,-.015,.043);
+          else if (/Mask/.test(name)) delta.set(0,-.062,.130);
+          else if (/Chin/.test(name)) delta.set(0,-.108,.083);
+          else if (/Rear|Occipital/.test(name)) delta.set(0,.016,-.121);
+          else if (/Jaw|Temple/.test(name)) delta.set(side*.043,-.033,.017);
+          if (/Cranium|BrowSockets|BrowPin|Rear|Occipital/.test(name)) phase=.12;
+          if (/Chin|MaskWing/.test(name)) phase=.065;
+          mounts.push({part,base:part.position.clone(),delta,phase});
         }
         // Soft light cards reflected by the curved lacquer and titanium.
         const sky = document.createElement('canvas');
         sky.width=512; sky.height=256;
         const ink = sky.getContext('2d');
-        ink.fillStyle='#383d46'; ink.fillRect(0,0,512,256);
-        for (const [x,y,w,h] of [[0,0,512,42],[45,30,145,64],[276,75,62,100],[400,24,18,133],[0,192,512,18]]) {
-          ink.fillStyle='#f3f7ff'; ink.fillRect(x,y,w,h);
+        ink.fillStyle='#303743'; ink.fillRect(0,0,512,256);
+        for (const [x,y,w,h] of [[-30,14,149,55],[118,10,42,121],[176,35,145,42],[290,82,38,112],
+          [380,48,84,108],[495,46,24,145],[33,148,88,33],[182,188,174,45]]) {
+          const strip=ink.createLinearGradient(x,y,x+w,y+h*.16);
+          strip.addColorStop(0,'#3c4552');
+          strip.addColorStop(.36,'#f3f7ff');
+          strip.addColorStop(.74,'#cad6df');
+          strip.addColorStop(1,'#485567');
+          ink.fillStyle=strip; ink.fillRect(x,y,w,h);
         }
         const environment = new T.CanvasTexture(sky);
         environment.mapping = T.EquirectangularReflectionMapping;
         environment.colorSpace = T.SRGBColorSpace;
         scene.environment = environment;
-        scene.add(new T.HemisphereLight(0xfff5eb,0x49464a,.9));
-        const key = new T.DirectionalLight(0xfff8ee,2.5), rim = new T.DirectionalLight(0xe5f0ff,3);
+        scene.environmentIntensity = 1.52;
+        scene.add(new T.HemisphereLight(0xeaf2ff,0x98a2b0,1.65));
+        const key = new T.DirectionalLight(0xf1f5ff,3.4), rim = new T.DirectionalLight(0xe5f0ff,4.5);
         key.position.set(-1,2,1.5); rim.position.set(2,1,-2);
         scene.add(key,rim);
-        let openness=0, yaw=-.66, target=-.66, last=0, pending=0;
+        let openness=0, yaw=.64, target=.64, last=0, pending=0;
         function paint(time) {
           pending=0;
           const dt = Math.min(.05,(time-last)/1000 || 1/60);
@@ -1729,15 +1764,18 @@
           const step = reduced.matches ? 1 : 1-Math.exp(-6.4*dt);
           openness += (Number(inspecting)-openness)*step;
           yaw += (target-yaw)*step;
-          for (const item of mounts) item.part.position.copy(item.base).addScaledVector(item.delta,openness);
-          rig.rotation.set(.13,yaw+.32*(1-openness),-.12);
-          rig.position.y=-.022;
+          for (const item of mounts) {
+            const separation=Math.max(0,(openness-item.phase)/(1-item.phase));
+            item.part.position.copy(item.base).addScaledVector(item.delta,separation);
+          }
+          rig.rotation.set(.10,yaw-.27*(1-openness),-.062);
+          rig.position.y=.029;
           renderer.render(scene,camera);
           if (storyVisible && (Math.abs(Number(inspecting)-openness)>.001 || Math.abs(target-yaw)>.001)) request();
         }
         function request() { if (!pending) pending=requestAnimationFrame(paint); }
         function resize() {
-          const w=layers.clientWidth, h=layers.clientHeight, unit=.288 / Math.max(1, Math.min(w,h));
+          const w=layers.clientWidth, h=layers.clientHeight, unit=.276 / Math.max(1, Math.min(w,h));
           camera.left=-w*unit; camera.right=w*unit;
           camera.top=h*unit; camera.bottom=-h*unit;
           camera.updateProjectionMatrix();
@@ -1747,10 +1785,10 @@
         new ResizeObserver(resize).observe(layers);
         layers.addEventListener('pointermove', e => {
           if (reduced.matches) return;
-          target = -.66 + 1.35*(e.offsetX/layers.clientWidth-.5);
+          target = .64 + 1.35*(e.offsetX/layers.clientWidth-.5);
           request();
         }, {passive:true});
-        layers.addEventListener('pointerleave', () => { target=-.66; request(); });
+        layers.addEventListener('pointerleave', () => { target=.64; request(); });
         layers.addEventListener('webglcontextrestored', request);
         resize();
         return {request};
@@ -1758,10 +1796,12 @@
       async function showLayers(enabled) {
         inspecting = enabled;
         inspect.setAttribute('aria-pressed', String(enabled));
+        inspect.textContent=enabled?'Close layers ↙':'Inspect layers ↗';
         if (enabled && !layerView) {
           inspect.setAttribute('aria-busy','true');
           layerLoad ||= buildLayers().catch(() => null);
           layerView = await layerLoad;
+          if (!layerView) layerLoad = null;
           inspect.removeAttribute('aria-busy');
           story.classList.toggle('poster-only', !layerView);
         }
@@ -1793,14 +1833,19 @@
       function positionPrism() {
         const motion = !reduced.matches;
         carriage.classList.toggle('is-moving', motion);
-        if (!motion) { carriage.style.transform = ''; return; }
+        if (!motion) { carriage.style.transform = ''; carriage.style.opacity = ''; return; }
         const h = innerHeight, w = document.documentElement.clientWidth;
         const center = el => { const box = el.getBoundingClientRect(); return box.top + box.height / 2; };
-        const here = center(witnesses);
+        // Limit the glass to its chapter. Its shadow must not cover the last archive plate.
+        const bounds = witnesses.getBoundingClientRect();
+        const here = bounds.top + bounds.height / 2;
+        const ingress = Math.min(h - bounds.top, bounds.bottom) / h;
+        const fade = Math.max(0, Math.min(1, (ingress - .36) / .34));
+        carriage.style.opacity = String(fade * fade * (3 - 2 * fade));
         const side = center(here > h/2 ? archive : workbench);
         const phase = (h / 2 - here) / Math.max(1, Math.abs(side - here));
         carriage.classList.toggle('can-inspect', Math.abs(phase) < .32);
-        if (Math.abs(phase)>=1.45) { carriage.style.transform = 'scale(0)'; return; }
+        if (!fade || Math.abs(phase)>=1.45) { carriage.style.transform = 'scale(0)'; return; }
         const mobile = w <= 720 || w/h < .94;
         const origin = archive.querySelector('.plate:last-child .plate-img').getBoundingClientRect();
         const end = sheet.getBoundingClientRect();
@@ -1888,7 +1933,7 @@
           id: '57',
           code: 'Plate 057 / Vol. 07',
           title: 'Ash Veil',
-          img: './assets/plates/plate_057_ash_veil.png',
+          img: './assets/plates/ash-veil.webp',
           alt: 'A ceramic and titanium automaton beneath a wide ribbed kasa hat.',
           notes: 'A single red optic sits beneath overlapping ceramic plates. Light catches the machined pivots at the temples and traces each fold of the black collar.',
         },
@@ -1896,17 +1941,17 @@
           id: '64',
           code: 'Plate 064 / Vol. 07',
           title: 'Argent Moult',
-          img: './assets/plates/plate_064_argent_moult.png',
-          alt: 'Full-figure profile study of the pleated mantle and lacquered exoskeletal chassis.',
-          notes: 'A cast-off shell takes a second walk. Two-tiered pleated wool drapes over sculpted lacquered limbs, opening cleanly at the waist belt and lamellar tassets.',
+          img: './assets/plates/argent-moult.webp',
+          alt: 'Full-length three-quarter view of the layered mantle, finger plates and lacquered armour.',
+          notes: 'Narrow pleats fan out across the shoulders. The short folds stop at the wrists, leaving each finger plate free. The longer train catches the light behind the legs.',
         },
         {
           id: '78',
           code: 'Plate 078 / Vol. 07',
           title: 'Cinder Bloom',
-          img: './assets/plates/plate_078_cinder_bloom.png',
+          img: './assets/plates/cinder-bloom.webp',
           alt: 'Crimson-lit macro study of wet lacquered bamboo and recessed temple armor.',
-          notes: 'Under low crimson studio illumination, hand-rubbed lacquer breaks across 224 fine bamboo reeds while deep matte folds swallow ambient spill.',
+          notes: 'A red light grazes the temple and breaks into pinpoints along the wet brim. Below the jaw, the wool holds only a faint trace of it.',
         },
       ];
 
@@ -2057,7 +2102,7 @@
           }
         }
       });
-      document.querySelectorAll('.feature-copy > .label, .feature-copy > div > p, .under-button, .feature-image, .prism-action, #witnesses figcaption, .chapter-folio, #open nav > *')
+      document.querySelectorAll('.feature-copy > .label, .feature-copy > div > p, .under-button, .feature-image, .prism-action, #witnesses figcaption, .chapter-folio')
         .forEach(el => el.classList.add('reveal-block'));
       const revealObs = new IntersectionObserver((entries) => {
         for (const ent of entries) {
@@ -2080,6 +2125,7 @@
       function renderPlateModal(idx) {
         currentPlateIdx = (idx + PLATES_CATALOG.length) % PLATES_CATALOG.length;
         const p = PLATES_CATALOG[currentPlateIdx];
+        viewerDialog.dataset.plateId = p.id;
         viewerImg.src = p.img;
         viewerImg.alt = p.alt;
         viewerCode.textContent = p.code;
@@ -2102,6 +2148,21 @@
       document.getElementById('close-viewer').addEventListener('click', () => viewerDialog.close());
       viewerDialog.addEventListener('close', () => document.body.classList.remove('viewing'));
       viewerDialog.addEventListener('click', (e) => { if (e.target === viewerDialog) viewerDialog.close(); });
+
+      // Swipe the photograph horizontally, leaving scrolling and pinch zoom native.
+      let swipe = null;
+      viewerImg.addEventListener('pointerdown', event => {
+        swipe = event.pointerType === 'touch' && event.isPrimary
+          ? {id: event.pointerId, x: event.clientX, y: event.clientY} : null;
+      });
+      viewerImg.addEventListener('pointercancel', () => { swipe = null; });
+      viewerImg.addEventListener('pointerup', event => {
+        if (!swipe || swipe.id !== event.pointerId) return;
+        const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+        swipe = null;
+        if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.45))
+          renderPlateModal(currentPlateIdx + (dx < 0 ? 1 : -1));
+      });
 
       viewerDialog.addEventListener('keydown', event => {
         if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
